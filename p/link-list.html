@@ -102,7 +102,7 @@ const allData = [{"name":"ChrisTitusTech Windows Utility","link":"https:\/\/arbd
 
             let html = '';
             pageData.forEach(item => {
-                html += `<div class="link-item">★ <a href="${escapeHtml(item.link)}" target="_blank">${escapeHtml(item.name)}</a><hr></div>`;
+                html += `<div class="link-item">★ <a href="${escapeHtml(item.link)}">${escapeHtml(item.name)}</a><hr></div>`;
             });
             container.innerHTML = html;
 
