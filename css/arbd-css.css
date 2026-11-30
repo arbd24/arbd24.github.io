@@ -281,9 +281,10 @@ font-family: Calibri, kalpurush;
         }
 
 /* Pagination styles */
+/* Pagination styles */
 .pagination {
     margin-top: 15px;
-    margin-bottom: 0;     
+    margin-bottom: 0;
     text-align: center;
     display: flex;
     justify-content: center;
@@ -292,12 +293,14 @@ font-family: Calibri, kalpurush;
     gap: 5px;
 }
 
-.pagination a, .pagination span, .pagination button {
+.pagination a,
+.pagination span,
+.pagination button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 30px; /* নির্দিষ্ট width */
-    height: 30px; /* নির্দিষ্ট height */
+    width: 30px;
+    height: 30px;
     padding: 0;
     text-decoration: none;
     color: #333;
@@ -311,16 +314,20 @@ font-family: Calibri, kalpurush;
 }
 
 /* Prev/Next বাটনের জন্য বেশি width */
-.pagination .prev, .pagination .next {
+.pagination .prev,
+.pagination .next {
     width: 60px;
 }
 
-.pagination a:hover, .pagination button:hover:not(.disabled) {
+/* Hover (a + button একসাথে) */
+.pagination a:hover,
+.pagination button:hover:not(.disabled) {
     background: #f5f5f5;
     transform: translateY(-2px);
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
+/* Active/Current পেজ */
 .pagination .current {
     background: #4CAF50;
     color: white;
@@ -329,6 +336,7 @@ font-family: Calibri, kalpurush;
     transform: scale(1.05);
 }
 
+/* Disabled */
 .pagination .disabled {
     color: #ccc;
     cursor: not-allowed;
@@ -338,18 +346,13 @@ font-family: Calibri, kalpurush;
     box-shadow: none;
 }
 
-/* ellipsis (...) জন্য স্টাইল */
+/* ellipsis (...) */
 .pagination .ellipsis {
     border: none;
     background: transparent;
     cursor: default;
     width: auto;
     padding: 0 5px;
-}
-
-/* বাটনের টেক্সট সেন্টার করতে */
-.pagination a, .pagination button {
-    text-align: center;
 }
 		
 
