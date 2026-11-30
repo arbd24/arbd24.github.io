@@ -654,29 +654,6 @@ font-family: Calibri, kalpurush;
             color: #000;
             margin-right: 5px;
         }
-
-        .pagination {
-            display: flex;
-            justify-content: center;
-            margin-top: 10px;
-            flex-wrap: wrap;
-        }
-        .pagination button {
-            margin: 5px;
-            padding: 8px 10px;
-            cursor: pointer;
-            background: white;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-        }
-        .pagination button.active {
-            background-color: #0066cc;
-            color: white;
-            border-color: #0066cc;
-        }
-        .pagination button:hover:not(.active) {
-            background-color: #f0f0f0;
-        }
         
         .no-results {
             text-align: center;
