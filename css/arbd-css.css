@@ -327,6 +327,12 @@ font-family: Calibri, kalpurush;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
+.pagination button.active {
+            background-color: #0066cc;
+            color: white;
+            border-color: #0066cc;
+        }
+
 /* Active/Current পেজ */
 .pagination .current {
     background: #4CAF50;
