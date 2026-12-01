@@ -285,6 +285,7 @@ font-family: Calibri, kalpurush;
             display: flex;
             justify-content: center;
             margin-top: 10px;
+			font-size: 14px;
             flex-wrap: wrap;
         }
         .pagination button {
@@ -293,15 +294,18 @@ font-family: Calibri, kalpurush;
             cursor: pointer;
             background: white;
             border: 1px solid #ddd;
+			font-size: 14px;
             border-radius: 4px;
         }
         .pagination button.active {
             background-color: #0066cc;
             color: white;
             border-color: #0066cc;
+			font-size: 14px;
         }
         .pagination button:hover:not(.active) {
             background-color: #f0f0f0;
+			font-size: 14px;
         }
 		
 
