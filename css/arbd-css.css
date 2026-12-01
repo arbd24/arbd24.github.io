@@ -281,32 +281,52 @@ font-family: Calibri, kalpurush;
         }
 
 /* Pagination styles */
-        .pagination {
-            display: flex;
-            justify-content: center;
-            margin-top: 10px;
-			font-size: 14px;
-            flex-wrap: wrap;
-        }
-        .pagination button {
-            margin: 5px;
-            padding: 8px 10px;
-            cursor: pointer;
-            background: white;
-            border: 1px solid #ddd;
-			font-size: 14px;
-            border-radius: 4px;
-        }
-        .pagination button.active {
-            background-color: #0066cc;
-            color: white;
-            border-color: #0066cc;
-			font-size: 14px;
-        }
-        .pagination button:hover:not(.active) {
-            background-color: #f0f0f0;
-			font-size: 14px;
-        }
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+    margin-bottom: 0;
+    font-size: 14px;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.pagination button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    background: white;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    border-radius: 4px;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+/* Prev/Next বাটন একটু প্রশস্ত */
+.pagination .prev,
+.pagination .next {
+    width: 60px;
+}
+
+.pagination button.active {
+    background-color: #0066cc;
+    color: white;
+    border-color: #0066cc;
+    font-size: 14px;
+}
+
+.pagination button:hover:not(.active) {
+    background-color: #f0f0f0;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}   
 		
 
         /* Blog view styles */
