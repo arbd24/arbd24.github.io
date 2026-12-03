@@ -280,54 +280,7 @@ font-family: Calibri, kalpurush;
             flex-shrink: 0;
         }
 
-/* Pagination styles */
-.pagination {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 10px;
-    margin-bottom: 0;
-    font-size: 14px;
-    flex-wrap: wrap;
-    gap: 5px;
-}
-
-.pagination button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    padding: 0;
-    margin: 0;
-	color: black;
-    cursor: pointer;
-    background: white;
-    border: 1px solid #ddd;
-    font-size: 14px;
-    border-radius: 4px;
-    box-sizing: border-box;
-    transition: all 0.3s ease;
-}
-
-/* Prev/Next বাটন একটু প্রশস্ত */
-.pagination .prev,
-.pagination .next {
-    width: 60px;
-}
-
-.pagination button.active {
-    background-color: #0066cc;
-    color: white;
-    border-color: #0066cc;
-    font-size: 14px;
-}
-
-.pagination button:hover:not(.active) {
-    background-color: #f0f0f0;
-    transform: translateY(-2px);
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-}   
+ 
 		
 
         /* Blog view styles */
@@ -572,12 +525,6 @@ font-family: Calibri, kalpurush;
                 font-size: 22px;
             }
             
-            /* Pagination adjustments */
-            .pagination a, .pagination span {
-                padding: 8px 12px;
-                margin: 2px;
-                font-size: 13px;
-            }
             
             /* Footer adjustments */
             .footer-container {
@@ -599,14 +546,7 @@ font-family: Calibri, kalpurush;
             .blog-title-view {
                 font-size: 20px;
             }
-            
-            .pagination a, .pagination span {
-                padding: 6px 10px;
-                font-size: 12px;
-            }
         }
-		
-	/* Pagination css */	
 		
 		#search {
             width: 100%;
@@ -663,15 +603,9 @@ font-family: Calibri, kalpurush;
     text-align: center;
 } 
 
-
 .inote {
 background:#bcc084;border: 1px solid #25a154;padding:16px;color: #000;margin-top:3px;margin-bottom:3px;border-radius: 5px;
 } 
-
-
-
-
-
 
 /* ডিফল্ট স্টাইল (ডেক্সটপ) */
 .custom-nav {
@@ -772,7 +706,6 @@ background:#bcc084;border: 1px solid #25a154;padding:16px;color: #000;margin-top
     display: block;
   }
 }
-
        .count {
             color: #666;
             font-size: 14px;
@@ -789,3 +722,92 @@ background:#bcc084;border: 1px solid #25a154;padding:16px;color: #000;margin-top
     margin-top: 10px; font-size: 14px; color: #666;
   }
 
+/* Pagination styles */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 10px 0;
+    text-align: center;
+}
+
+.pagination a,
+.pagination span,
+.pagination button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+    text-align: center;
+    color: #333;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 13px;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Prev/Next বাটনের জন্য বেশি width */
+.pagination .prev,
+.pagination .next {
+    width: 60px;
+}
+
+.pagination a:hover,
+.pagination button:hover:not(.disabled):not(.active) {
+    background: #f5f5f5;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Active / Current state */
+.pagination .current,
+.pagination button.active {
+    background: #0066cc;
+    color: #fff;
+    border-color: #0066cc;
+    font-weight: bold;
+    transform: scale(1.05);
+}
+
+.pagination .disabled {
+    color: #ccc;
+    cursor: not-allowed;
+    background: #f9f9f9;
+    border-color: #eee;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ellipsis (...) জন্য স্টাইল */
+.pagination .ellipsis {
+    border: none;
+    background: transparent;
+    cursor: default;
+    width: auto;
+    padding: 0 5px;
+}
+
+/* ছোট স্ক্রিনে adjustment */
+@media (max-width: 480px) {
+    .pagination a,
+    .pagination span,
+    .pagination button {
+        width: 26px;
+        height: 26px;
+        font-size: 12px;
+    }
+
+    .pagination .prev,
+    .pagination .next {
+        width: 50px;
+    }
+}
