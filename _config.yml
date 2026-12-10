@@ -1,0 +1,6 @@
+# _config.yml
+title: ArBD
+description: Software, Tools, Games & Useful Links
+baseurl: ""          # যদি username.github.io/repo-name হয়, তাহলে "/repo-name" দিন
+url: ""              # আপনার সাইটের URL (ঐচ্ছিক)
+markdown: kramdown
