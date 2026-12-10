@@ -811,3 +811,93 @@ background:#bcc084;border: 1px solid #25a154;padding:16px;color: #000;margin-top
         width: 50px;
     }
 }
+
+
+
+
+/* ---------- Section titles ---------- */
+.section-title {
+  margin-top: 0;
+  padding-bottom: 10px;
+}
+
+.hot-title {
+  color: #856404;
+  border-bottom: 2px solid #ffc107;
+}
+
+.all-title {
+  color: #856404;
+  border-bottom: 2px solid #5307ff;
+}
+
+.icon-fire { color: #ff6b6b; }
+.icon-chart { color: #00cc66; }
+
+/* ---------- Hot Posts ---------- */
+.hot-item {
+  margin-bottom: 15px;
+  padding: 15px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.hot-item-row {
+  display: flex;
+  align-items: center;
+}
+
+.hot-thumb {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-right: 15px;
+  border: 1px solid #ddd;
+}
+
+.hot-item-body { flex: 1; }
+
+.hot-item-link {
+  text-decoration: none;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* ---------- All Posts ---------- */
+.blog-list { /* wrapper */ }
+
+.blog-item-body { /* display:flex; align-items:center; */ }
+
+.blog-title {
+  font-size: 18px;
+}
+
+/* ---------- Meta / Author ---------- */
+.meta {
+  margin: 8px 0;
+  color: #666;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.meta img {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+}
+
+/* ---------- Showing info ---------- */
+.showing-info {
+  text-align: center;
+  color: #666;
+  margin-top: 15px;
+  padding: 10px;
+  background: #f9f9f9;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
