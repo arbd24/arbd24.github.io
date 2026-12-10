@@ -1,0 +1,154 @@
+<html lang="bn">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	
+<title>Unicode to Bijoy &amp; Bijoy to Unicode Converter - বিজয় ইউনিকোড কনভার্টার</title>
+
+<link rel="stylesheet" type="text/css" href="site.css">
+<link rel="stylesheet" type="text/css" href="script-2/css.css">	
+<script type="text/javascript" src="script-2/jquery-3.6.1.min.js"></script>
+<script type="text/javascript" src="script-2/jquery-migrate-3.4.0.min.js"></script>
+<script type="text/javascript" src="script-2/site.js"></script>	
+<link rel="preload" as="font" href="fontello.woff2">
+<link rel="preload" as="font" href="SiyamRupali.woff2">	
+<script type="text/javascript" src="script-2/jquery-3.6.1.min.js"></script>
+<script type="text/javascript" src="script-2/jquery-migrate-3.4.0.min.js"></script>
+<script type="text/javascript" src="script-2/site.js"></script>
+<script type="text/javascript" src="script-2/fontconverter.js"></script>
+	
+</head>
+<body>
+   
+<div class="container body-content">  
+<div class="row defer font-converter">
+    <div class="col-5">
+        <div class="box">
+            <button id="copyUnicode" name="copyUnicode" class="btn-default pull-right display-none" onclick="copyText('unicode')" title="Copy Unicode text to clipboard">
+                কপি করুন
+            </button>
+            <h2 title="Unicode Bangla Text"><span class="display-inline-block">ইউনিকোড</span><span class="display-none">Unicode</span></h2>
+            <div class="height20">
+                
+
+
+<input id="ConverterrdKeyboard1" onclick="ConverterKeyboardLayoutOptionClick()" name="ConverterKeyboardSelector" value="1" type="radio"> <label for="ConverterrdKeyboard1">ইংরেজি</label>
+&nbsp; <input id="ConverterrdKeyboard2" onclick="ConverterKeyboardLayoutOptionClick()" name="ConverterKeyboardSelector" value="2" type="radio" checked="checked"> <label for="ConverterrdKeyboard2">অভ্র</label>
+&nbsp; <input id="ConverterrdKeyboard3" onclick="ConverterKeyboardLayoutOptionClick()" name="ConverterKeyboardSelector" value="3" type="radio"> <label for="ConverterrdKeyboard3">ইউনিজয়</label>
+
+
+
+            </div>
+            <textarea title="Type in Unicode or copy Unicode text here to convert it to Bijoy." aria-label="Copy or type Unicode text here" placeholder="ইউনিকোড থেকে বিজয়ে লেখা কনভার্ট করতে চাইলে ইউনিকোডে এখানে লিখুন, অথবা ইউনিকোডের লেখা কপি করে এখানে দিন।" id="uniText" name="uniText" onkeydown="return ConverterbKeyboard.KeyBoardDown(event)" ,="" onkeypress="return ConverterbKeyboard.KeyBoardPress(event)"></textarea>
+        </div>
+    </div>
+    <div class="col-2">
+        <div class="control-buttons">
+            <button class="btn-primary" title="Convert Unicode to Bijoy" onclick="return convertToBijoy()">
+                ইউনিকোড টু বিজয়
+                
+            </button>
+            <button class="btn-primary" title="Convert Bijoy to Unicode" onclick="return convertToUnicode()">
+                বিজয় টু ইউনিকোড
+                
+            </button>
+            <button class="btn-default" onclick="return clearAllText()">
+                মুছে ফেলুন
+                
+            </button>
+        </div>
+    </div>
+    <div class="col-5">
+        <div class="box">
+            <button id="copyBijoy" name="copyBijoy" class="btn-default pull-right display-none" onclick="copyText('bijoy')" title="Copy Bijoy text to clipboard">
+                কপি করুন
+            </button>
+            <h2 title="Bijoy Bangla Text"><span class="display-inline-block">বিজয়</span><span class="display-none">Bijoy</span></h2>
+            <div class="height20">
+            </div>
+            <textarea title="Copy Bijoy text here to convert it to Unicode." aria-label="Copy Bijoy text here" placeholder="বিজয় থেকে ইউনিকোডে লেখা কনভার্ট করতে চাইলে বিজয় ফন্টের লেখা কপি করে এখানে দিন।" id="bijoyText" name="bijoyText"></textarea>
+        </div>
+    </div>
+</div>
+
+
+
+    </div>
+    
+
+<link href="script-2/site.css" rel="stylesheet" type="text/css">
+<script type="text/javascript" src="script-2/fontconverter.js"></script>
+	
+
+	
+    <script type="text/javascript">window.jQuery || document.write('<script src="/js/jquery">\x3C/script>')</script>
+  
+	
+     
+        <script type="text/javascript">
+    var ConverterbKeyboard = new banglaKeyboard();
+
+
+    function ConverterKeyboardLayoutOptionClick() {
+        var field = document.getElementsByName('ConverterKeyboardSelector');
+
+        for (var counter = 0; counter < field.length; counter++) {
+            if (field[counter].checked) {
+                EnglishKeyboard = false;
+                ConverterbKeyboard.KeyBoardLayout = counter + 1;
+
+                bnwSetCookie("banglaplus.KeyboardLayout", field[counter].value, 90, "/");
+
+                try
+                {
+                    var myFld = document.getElementById("uniText");
+                    myFld.focus();
+                }
+                catch (err)
+                {
+
+                }
+               break;
+            }
+        }
+    }
+
+    function ConverterOnPageLoad()
+    {
+        ConverterbKeyboard.KeyBoardLayout = 2;
+    }
+
+
+    ConverterOnPageLoad();
+    </script>
+
+    
+    <script>
+        function copyText(textType) {
+            var textBox = $('#uniText');
+            var fType = 'ইউনিকোড';
+            if (textType == 'bijoy') {
+                textBox = $('#bijoyText');
+            }
+            fType = 'বিজয়';
+
+            if (textBox.val() == '') {
+                alert('কপি করার মতো কোনো লেখা নেই ' + fType + '-এর ঘরে।');
+            }
+            else {
+                var result = CopyToClipboard(textBox.attr('id'));
+                if (result) {
+                    alert('লেখাটি ক্লিপবোর্ডে কপি করা হয়ে গেছে।');
+                }
+                else {
+                    alert('দুঃখিত, লেখাটি কপি করা সম্ভব হয়নি!');
+                }
+            }
+        }
+    </script>
+
+	<center><b>Created By Asikur Rahman</b><br>
+	<a href="https://www.arbd.top/" target="_blank">www.ArBD.Top</a><br><br><br>
+	</center>
+
+</body></html>
