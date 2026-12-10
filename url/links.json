@@ -50,7 +50,7 @@
         },
         {
             "code": "ssc",
-            "url": "https:\/\/ar7.shop\/S-Results\/index.php",
+            "url": "https:\/\/sscraj.com\/cv\/S-Results\/index.php",
             "created": "2026-06-29 11:27:07",
             "custom": true
         },
@@ -287,7 +287,31 @@
             "url": "https:\/\/arbd24.github.io\/b.html",
             "created": "2026-11-29 07:22:51",
             "custom": false
+        },
+        {
+            "code": "1mnm",
+            "url": "https:\/\/ar7.shop\/ssc\/files\/index.php",
+            "created": "2026-12-05 16:48:13",
+            "custom": false
+        },
+        {
+            "code": "text",
+            "url": "https:\/\/ar7.shop\/ts\/",
+            "created": "2026-12-10 06:53:14",
+            "custom": true
+        },
+        {
+            "code": "link",
+            "url": "https:\/\/ar7.shop\/ls",
+            "created": "2026-12-10 06:54:09",
+            "custom": true
+        },
+        {
+            "code": "url",
+            "url": "https:\/\/ar7.shop\/url",
+            "created": "2026-12-10 06:55:30",
+            "custom": true
         }
     ],
-    "counter": 48
+    "counter": 52
 }
