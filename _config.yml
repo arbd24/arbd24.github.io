@@ -1,6 +1,6 @@
 # _config.yml
 title: ArBD
 description: Software, Tools, Games & Useful Links
-baseurl: ""                          # ✅ রুট সাইট, তাই খালি
-url: "https://arbd24.github.io"      # ✅ ঠিক
-markdown: kramdown                   # ✅ ঠিক
+baseurl: ""                          
+url: "https://arbd24.github.io"      
+markdown: kramdown                  
