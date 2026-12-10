@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ page.title }} - {{ site.title }}</title>
+    <title>{{ page.title | default: "ArBD" }} - {{ site.title }}</title>
 
     {% include head-meta.html %}
 </head>
@@ -15,16 +15,8 @@
         <div class="two-column-layout">
             <div class="left-column">
                 <div class="blog-view">
-                    <div class="blog-header">
-                        <center><h1 class="blog-title-view">{{ page.title }}</h1></center>
-                        <span class="blog-category-view">Category: {{ page.category | default: "Others" }}</span>
-                        <div class="calle">
-                            <i class="far fa-calendar-alt"></i> {{ page.date | date: "%d %b, %Y" }}
-                        </div>
-                    </div>
-
                     <div class="blog-content-view">
-                        {{ content }}   <!-- ← এখানে প্রতিটি পেজের body বসবে -->
+                        {{ content }}
                     </div>
                 </div>
             </div>
@@ -33,7 +25,6 @@
         </div>
 
         {% include footer.html %}
-
     </div>
 </body>
 </html>
