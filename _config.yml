@@ -1,18 +1,4 @@
-# _config.yml
 title: ArBD
-description: Software, Tools, Games & Useful Links
 baseurl: ""
 url: "https://arbd24.github.io"
 markdown: kramdown
-
-# থিম নেই — তাই কিছু লিখবেন না
-theme: null
-plugins: []
-
-# বিল্ড কনফিগার
-exclude:
-  - Gemfile
-  - Gemfile.lock
-  - README.md
-  - node_modules
-  - vendor
