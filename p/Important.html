@@ -1,0 +1,176 @@
+---
+layout: default
+title: Important Website
+---
+
+<!-- Content Here _________________ -->
+
+
+<style> .blog-category-view, .calle {display: none !important; } </style>
+
+<ul id="list"></ul>
+
+<div class="pagination" id="pagination"></div>
+
+    <script>  const items = [
+
+
+
+<!-- _______________________________-->
+{
+name: "ডিগ্রি বৃত্তি আবেদন",
+link: "https://estipend.pmeat.gov.bd",
+"target": "_blank"
+},
+<!-- _______________________________-->
+{
+name: "নতুন ভোটার NID আবেদন",
+link: "https://services.nidw.gov.bd/nid-pub/register-account",
+"target": "_blank"
+},
+<!-- _______________________________-->
+{
+name: "জাতীয় বিশ্ববিদ্যালয় (জাবি) এডমিশন",
+link: "https://www.nu.ac.bd/admissions",
+"target": "_blank"
+},
+{
+name: "MBBS মেডিকেল কলেজ এডমিশন",
+link: "https://dgme.teletalk.com.bd/mbbs/",
+"target": "_blank"
+},
+{
+name: "রাজশাহী বিশ্ববিদ্যালয় (রাবি) এডমিশন",
+link: "https://admission.ru.ac.bd/",
+"target": "_blank"
+},
+{
+name: "ঢাকা বিশ্ববিদ্যালয় (ঢাবি) এডমিশন",
+link: "https://admission.eis.du.ac.bd/",
+"target": "_blank"
+},
+{
+name: "জগন্নাথ বিশ্ববিদ্যালয় (জবি) এডমিশন",
+link: "https://jnuadmission.com/",
+"target": "_blank"
+},
+<!-- _______________________________-->
+
+            {name: "প্রাইজ বন্ড ড্র চেক", link: "https://prachurja.com", target: "_blank"},
+            {name: "NU Board Chalange", link: "http://103.113.200.36/PAMS/ICTUnit/Re-Evaluation.aspx", target: "_blank"},
+            {name: "Xi Admission Sslcommerz Payment", link: "https://xiclassadmission.sslcommerz.com", target: "_blank"},
+            {name: "NU EMS Forum Fillup", link: "http://ems.nu.ac.bd", target: "_blank"},
+            {name: "Xi Class Admission", link: "https://xiclassadmission.gov.bd", target: "_blank"},
+            {name: "NID Verify", link: "https://ldtax.gov.bd/citizen/register", target: "_blank"},
+            {name: "Dead-pixel check", link: "https://arbd99.blogspot.com/2024/10/dpc.html"},
+            {name: "NU Online Form Fill-up", link: "http://nubd.info/formfillup", target: "_blank"},
+            {name: "Nesco Bill Check", link: "https://postpaid.nesco.gov.bd/", target: "_blank"},
+            {name: "Birth Cerificate Website", link: "https://everify.bdris.gov.bd/", target: "_blank"},
+            {name: "Covid19 Reports", link: "https://covid19reports.dghs.gov.bd/", target: "_blank"},
+            {name: "TIN Certificate Website", link: "https://www.incometax.gov.bd/", target: "_blank"},
+            {name: "Online Chalan Verification", link: "http://103.48.16.132/echalan/", target: "_blank"},
+            {name: "NCTB Book Download", link: "https://kolorob.com.bd/nctb-book-download/", target: "_blank"},
+            {name: "Honors Admission Website", link: "http://app1.nu.edu.bd/", target: "_blank"},
+            {name: "Freebanglafont.com", link: "http://www.freebanglafont.com/", target: "_blank"},
+            // Add more items here if needed
+        ];
+
+        let currentPage = 1;
+        const itemsPerPage = 13;
+        let filteredItems = [...items];
+
+        function displayList(itemsToShow, page) {
+            const list = document.getElementById('list');
+            list.innerHTML = '';
+            
+            const start = (page - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginatedItems = itemsToShow.slice(start, end);
+            
+            if (paginatedItems.length === 0) {
+                list.innerHTML = '<li class="no-results">No matching found</li>';
+            } else {
+                paginatedItems.forEach(item => {
+                    const li = document.createElement('li');
+                    const a = document.createElement('a');
+                    a.href = item.link;
+                    if (item.target) {
+                        a.target = item.target;
+                    }
+                    // Add rel="noopener noreferrer" for security when using target="_blank"
+                    if (item.target === "_blank") {
+                        a.rel = "noopener noreferrer";
+                    }
+                    a.innerHTML = `<span class="star">★</span> ${item.name}`;
+                    li.appendChild(a);
+                    list.appendChild(li);
+                });
+            }
+            
+            setupPagination(itemsToShow, page);
+        }
+
+        function setupPagination(itemsToShow, page) {
+            const pagination = document.getElementById('pagination');
+            pagination.innerHTML = '';
+            
+            const pageCount = Math.ceil(itemsToShow.length / itemsPerPage);
+            
+            if (pageCount <= 1) return;
+            
+            // Previous button
+            if (page > 1) {
+                const prevBtn = document.createElement('button');
+                prevBtn.textContent = 'Prev';
+                prevBtn.addEventListener('click', () => {
+                    currentPage = page - 1;
+                    displayList(filteredItems, currentPage);
+                });
+                pagination.appendChild(prevBtn);
+            }
+            
+            // Page numbers
+            for (let i = 1; i <= pageCount; i++) {
+                if (i === 1 || i === pageCount || (i >= page - 1 && i <= page + 1)) {
+                    const btn = document.createElement('button');
+                    btn.textContent = i;
+                    if (i === page) {
+                        btn.classList.add('active');
+                    }
+                    btn.addEventListener('click', () => {
+                        currentPage = i;
+                        displayList(filteredItems, currentPage);
+                    });
+                    pagination.appendChild(btn);
+                } else if (i === page - 2 || i === page + 2) {
+                    const ellipsis = document.createElement('span');
+                    ellipsis.textContent = '...';
+                    pagination.appendChild(ellipsis);
+                }
+            }
+            
+            // Next button
+            if (page < pageCount) {
+                const nextBtn = document.createElement('button');
+                nextBtn.textContent = 'Next';
+                nextBtn.addEventListener('click', () => {
+                    currentPage = page + 1;
+                    displayList(filteredItems, currentPage);
+                });
+                pagination.appendChild(nextBtn);
+            }
+        }
+
+        // Initial display
+        displayList(filteredItems, currentPage);
+
+        // Add search functionality
+        document.getElementById('search').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            filteredItems = items.filter(item => 
+                item.name.toLowerCase().includes(searchTerm)
+            );
+            currentPage = 1;
+            displayList(filteredItems, currentPage);
+        });
+    </script>

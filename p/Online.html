@@ -1,0 +1,219 @@
+---
+layout: default
+title: Online Converter
+---
+
+<!-- Content Here _________________ -->
+
+
+<style> .blog-category-view, .calle {display: none !important; } </style>
+
+<ul id="list"></ul>
+
+<div class="pagination" id="pagination"></div><script> const items = [
+
+
+
+
+<!-- _______________________________-->
+{
+name: "Online Video Cutter", 
+link: "https://online-video-cutter.com/",
+"target": "_blank"
+},
+<!-- _______________________________-->
+{
+name: "Remove Photo Background", 
+link: "https://www.remove.bg/upload",
+"target": "_blank"
+},
+<!-- _______________________________-->
+{
+name: "Illustrator File Convert", 
+link: "https://www.photopea.com",
+"target": "_blank"
+},
+<!-- _______________________________-->
+{
+name: "Sylebus or book Page Setup MS Word.mp4", 
+link: "/mp4_player/Sylebus_page_setup.php",
+"target": "_blank"
+},
+<!-- _______________________________-->
+{
+name: "Type Practice Online", 
+link: "https://typing.selfpublicationbd.com",
+"target": "_blank"
+},             
+<!-- _______________________________-->
+{
+  name: "Google Directory Search", 
+  link: "http://s.arbd.top/1",
+  target: "_blank"
+},
+<!-- _______________________________--> 
+          
+{
+name: "Arabic (Arbi) Font Converter", 
+link: "https://asikurbd.github.io/font-converter/arabic-font-converter.html",
+"target": "_blank"
+},
+<!-- _______________________________-->          
+{
+name: "bangla.gov.bd", 
+link: "https://bangla.gov.bd",
+"target": "_blank"
+},
+<!-- _______________________________-->
+{
+name: "Youtube Video Downloader 3", 
+link: "https://app.ytdown.to/en38",
+"target": "_blank"
+},
+<!-- _______________________________-->
+{
+name: "Youtube Video Downloader 2", 
+link: "https://v1.yt1s.biz/",
+"target": "_blank"
+},
+<!-- _______________________________-->      
+
+          
+      {name: "Youtube Channel id Finder", link: "https://ytlarge.com/youtube/channel-id-finder", target: "_blank"},
+      {name: "Upload and Download File", link: "https://easyupload.io", target: "_blank"},
+      {name: "Electricity Bill Calculator", link: "/e-bill-calcu"},
+      {name: "Terabox Downloader 1", link: "https://iteraplay.com", target: "_blank"},
+      {name: "Terabox Downloader 2", link: "https://teradownloader.com/", target: "_blank"},
+      {name: "Image Background Remover", link: "https://www.cutout.pro/remove-background", target: "_blank"},
+<!-- _______________________________-->
+{
+name: "QR Code Reader", 
+link: "https://dnschecker.org/qr-code-scanner.php",
+"target": "_blank"
+},
+
+      {name: "QR Code Generator", link: "https://www.the-qrcode-generator.com/", target: "_blank"},
+      {name: "HD Picture Converter", link: "https://vanceai.com/increase-resolution", target: "_blank"},
+      {name: "HTML Editor", link: "https://www.w3schools.com/html/tryit.asp?filename=tryhtml_editor", target: "_blank"},
+      {name: "Image Resizer", link: "https://www.countingcharacters.com/image-resizer-online", target: "_blank"},
+      {name: "Google Translate", link: "https://translate.google.com/?sl=bn&tl=en&op=translate", target: "_blank"},
+      {name: "Active Windows 10", link: "http://up.arbd.shop/converter/active%20windows.html", target: "_blank"},
+      {name: "Word to HTML", link: "https://wordtohtml.net/", target: "_blank"},
+      {name: "Youtube Video Downloader", link: "https://en.savefrom.net/", target: "_blank"},
+      {name: "Google chrome extensions", link: "https://chrome.google.com/webstore/category/extensions", target: "_blank"},
+      {name: "Facebook Video Download", link: "https://fdown.net", target: "_blank"},
+<!-- _______________________________-->
+{
+name: "Tiktok Video Download", 
+link: "https://snaptik.fi/en",
+"target": "_blank"
+},
+      {name: "Bangla font converter", link: "https://arbd24.github.io/font-converter", target: "_blank"},
+      {name: "PDF to JPG Converter", link: "https://pdf2jpg.net/", target: "_blank"},
+      {name: "Online OCR Server 1", link: "https://www.newocr.com/", target: "_blank"},
+      {name: "Online OCR Server 2", link: "http://www.i2ocr.com/free-online-bengali-ocr", target: "_blank"},
+      {name: "Post and upload Images **", link: "https://postimages.org/", target: "_blank"},
+      {name: "Bd Fake NiD Card Web", link: "https://gamitisa.com/cards", target: "_blank"},
+      {name: "Word 2010 to 2007 Converter", link: "https://document.online-convert.com/convert/docx-to-doc", target: "_blank"},
+      {name: "PDF Tools", link: "https://www.ilovepdf.com/", target: "_blank"},
+      {name: "Javascript Obfuscator", link: "https://javascriptobfuscator.com/Javascript-Obfuscator.aspx", target: "_blank"},
+      {name: "QR-code-generator.com", link: "http://www.qr-code-generator.com/", target: "_blank"},
+      {name: "Fakenamegenerator.com", link: "http://www.fakenamegenerator.com/", target: "_blank"},
+      {name: "HTML Code Tester", link: "https://www.arbd24.blogspot.com/p/html-test.html", target: "_blank"}
+          
+        ];
+
+        let currentPage = 1;
+        const itemsPerPage = 13;
+        let filteredItems = [...items];
+
+        function displayList(itemsToShow, page) {
+            const list = document.getElementById('list');
+            list.innerHTML = '';
+            
+            const start = (page - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginatedItems = itemsToShow.slice(start, end);
+            
+            if (paginatedItems.length === 0) {
+                list.innerHTML = '<li class="no-results">No matching found</li>';
+            } else {
+                paginatedItems.forEach(item => {
+                    const li = document.createElement('li');
+                    const a = document.createElement('a');
+                    a.href = item.link;
+                    if (item.target) {
+                        a.target = item.target;
+                    }
+                    a.innerHTML = `<span class="star">★</span> ${item.name}`;
+                    li.appendChild(a);
+                    list.appendChild(li);
+                });
+            }
+            
+            setupPagination(itemsToShow, page);
+        }
+
+        function setupPagination(itemsToShow, currentPage) {
+            const pagination = document.getElementById('pagination');
+            pagination.innerHTML = '';
+            
+            const pageCount = Math.ceil(itemsToShow.length / itemsPerPage);
+            
+            if (pageCount <= 1) return;
+            
+            // Previous button
+            if (currentPage > 1) {
+                const prevBtn = document.createElement('button');
+                prevBtn.textContent = 'Prev';
+                prevBtn.addEventListener('click', () => {
+                    currentPage--;
+                    displayList(filteredItems, currentPage);
+                });
+                pagination.appendChild(prevBtn);
+            }
+            
+            // Page numbers
+            for (let i = 1; i <= pageCount; i++) {
+                if (i === 1 || i === pageCount || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    const btn = document.createElement('button');
+                    btn.textContent = i;
+                    if (i === currentPage) {
+                        btn.classList.add('active');
+                    }
+                    btn.addEventListener('click', () => {
+                        currentPage = i;
+                        displayList(filteredItems, currentPage);
+                    });
+                    pagination.appendChild(btn);
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    const ellipsis = document.createElement('span');
+                    ellipsis.textContent = '...';
+                    pagination.appendChild(ellipsis);
+                }
+            }
+            
+            // Next button
+            if (currentPage < pageCount) {
+                const nextBtn = document.createElement('button');
+                nextBtn.textContent = 'Next';
+                nextBtn.addEventListener('click', () => {
+                    currentPage++;
+                    displayList(filteredItems, currentPage);
+                });
+                pagination.appendChild(nextBtn);
+            }
+        }
+
+        document.getElementById('search').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            filteredItems = items.filter(item => 
+                item.name.toLowerCase().includes(searchTerm)
+            );
+            currentPage = 1;
+            displayList(filteredItems, currentPage);
+        });
+
+        // Initial display
+        displayList(filteredItems, currentPage);
+    </script>

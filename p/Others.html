@@ -1,0 +1,165 @@
+---
+layout: default
+title: Others
+---
+
+<!-- Content Here _________________ -->
+
+<style> .blog-category-view, .calle {display: none !important; } </style>
+
+<ul id="list"></ul>
+<div class="pagination" id="pagination"></div>
+
+    <script>
+        const items = [
+          
+          
+<!-- _______________________________-->
+{
+name: "SmartTube Tv Utube Release", 
+link: "https://github.com/yuliskov/SmartTube/releases",
+"target": "_blank"
+},                   
+<!-- _______________________________-->
+{
+name: "Firefox Windows 7 Release", 
+link: "https://github.com/e3kskoy7wqk/Firefox-for-windows-7/releases",
+"target": "_blank"
+},          
+<!-- _______________________________-->
+{
+  name: "Terabox downloader", 
+  link: "https://1024teradownloader.com/",
+  target: "_blank"
+},
+<!-- _______________________________--> 
+{
+  name: "E-Bike খরচের বিস্তারিত", 
+  link: "https://gemini.google.com/share/e54a8b819b11",
+  target: "_blank"
+},
+<!-- _______________________________--> 
+          
+{
+name: "XDM Release Version", 
+link: "https://github.com/subhra74/xdm/releases",
+"target": "_blank"
+},
+<!-- _______________________________-->            
+{
+name: "Chrome Windows 7 Release", 
+link: "https://github.com/win32ss/supermium/releases",
+"target": "_blank"
+},
+<!-- _______________________________-->          
+{
+name: "Youtube ReVanced Release", 
+link: "https://github.com/j-hc/revanced-magisk-module/releases",
+"target": "_blank"
+},
+<!-- _______________________________-->
+{
+name: "Youtube ReVanced GmsCore Release", 
+link: "https://github.com/ReVanced/GmsCore/releases",
+"target": "_blank"
+},
+<!-- _______________________________-->          
+      
+{name: "ইউসুফ জুলেখা সকল পর্ব", link: "https://youtu.be/dXTSkvk7ZAA", target: "_blank"},
+          
+        ];
+
+        let currentPage = 1;
+        const itemsPerPage = 13;
+        let filteredItems = [...items];
+
+        function displayList(itemsToShow, page) {
+            const list = document.getElementById('list');
+            list.innerHTML = '';
+            
+            const start = (page - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginatedItems = itemsToShow.slice(start, end);
+            
+            if (paginatedItems.length === 0) {
+                list.innerHTML = '<li class="no-results">No matching software found</li>';
+            } else {
+                paginatedItems.forEach(item => {
+                    const li = document.createElement('li');
+                    const a = document.createElement('a');
+                    a.href = item.link;
+                    if (item.target) {
+                        a.target = item.target;
+                    }
+                    a.innerHTML = `<span class="star">★</span> ${item.name}`;
+                    li.appendChild(a);
+                    list.appendChild(li);
+                });
+            }
+            
+            setupPagination(itemsToShow, page);
+        }
+
+        function setupPagination(itemsToShow, currentPage) {
+            const pagination = document.getElementById('pagination');
+            pagination.innerHTML = '';
+            
+            const pageCount = Math.ceil(itemsToShow.length / itemsPerPage);
+            
+            if (pageCount <= 1) return;
+            
+            // Previous button
+            if (currentPage > 1) {
+                const prevBtn = document.createElement('button');
+                prevBtn.textContent = 'Prev';
+                prevBtn.addEventListener('click', () => {
+                    currentPage--;
+                    displayList(filteredItems, currentPage);
+                });
+                pagination.appendChild(prevBtn);
+            }
+            
+            // Page numbers
+            for (let i = 1; i <= pageCount; i++) {
+                if (i === 1 || i === pageCount || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    const btn = document.createElement('button');
+                    btn.textContent = i;
+                    if (i === currentPage) {
+                        btn.classList.add('active');
+                    }
+                    btn.addEventListener('click', () => {
+                        currentPage = i;
+                        displayList(filteredItems, currentPage);
+                    });
+                    pagination.appendChild(btn);
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    const ellipsis = document.createElement('span');
+                    ellipsis.textContent = '...';
+                    pagination.appendChild(ellipsis);
+                }
+            }
+            
+            // Next button
+            if (currentPage < pageCount) {
+                const nextBtn = document.createElement('button');
+                nextBtn.textContent = 'Next';
+                nextBtn.addEventListener('click', () => {
+                    currentPage++;
+                    displayList(filteredItems, currentPage);
+                });
+                pagination.appendChild(nextBtn);
+            }
+        }
+
+        document.getElementById('search').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            filteredItems = items.filter(item => 
+                item.name.toLowerCase().includes(searchTerm)
+            );
+            currentPage = 1;
+            displayList(filteredItems, currentPage);
+        });
+
+        // Initial display
+        displayList(filteredItems, currentPage);
+    </script>

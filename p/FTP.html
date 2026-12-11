@@ -1,0 +1,134 @@
+---
+layout: default
+title: FTP
+---
+
+<!-- Content Here _________________ -->
+
+
+<style> .blog-category-view, .calle {display: none !important; } </style>
+
+
+<ul id="list"></ul>
+<div class="pagination" id="pagination"></div>
+
+<script>
+        const items = [
+
+          
+          
+<!-- _______________________________-->       
+          
+          
+
+      {name: "BDIX Speed Check 2", link: "https://www.nperf.com/en/", target: "_blank"},
+      {name: "Real IP Check", link: "https://canyouseeme.org/", target: "_blank"},
+      {name: "My ISP", link: "https://www.whatismyisp.com/", target: "_blank"},
+      {name: "BDIX Speed Test", link: "https://www.speedtest.net/", target: "_blank"},
+      {name: "ISP Connection Details", link: "https://ipaddress.my/", target: "_blank"},
+      {name: "Ovh speed test", link: "https://proof.ovh.net/", target: "_blank"},
+      {name: "Speedtest.com", link: "http://www.speedtest.com.sg/", target: "_blank"},
+      {name: "Fast.com", link: "https://fast.com/", target: "_blank"},
+      {name: "BDix ftp server list", link: "https://sites.google.com/view/bdixftpserverlist", target: "_blank"},
+      {name: "FTP Server Test", link: "https://gamitisa.com/tools/bdix-tester", target: "_blank"},
+      {name: "Circleftp.net", link: "http://circleftp.net/", target: "_blank"},
+      {name: "ICC FTP", link: "http://10.16.100.244/", target: "_blank"},
+      {name: "SAM-FTP", link: "http://172.16.50.10/", target: "_blank"},
+      {name: "ftpbd.net", link: "http://ftpbd.net/", target: "_blank"},
+          
+        ];
+
+        let currentPage = 1;
+        const itemsPerPage = 13;
+        let filteredItems = [...items];
+
+        function displayList(itemsToShow, page) {
+            const list = document.getElementById('list');
+            list.innerHTML = '';
+            
+            const start = (page - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginatedItems = itemsToShow.slice(start, end);
+            
+            if (paginatedItems.length === 0) {
+                list.innerHTML = '<li class="no-results">No matching found</li>';
+            } else {
+                paginatedItems.forEach(item => {
+                    const li = document.createElement('li');
+                    const a = document.createElement('a');
+                    a.href = item.link;
+                    if (item.target) {
+                        a.target = item.target;
+                    }
+                    a.innerHTML = `<span class="star">★</span> ${item.name}`;
+                    li.appendChild(a);
+                    list.appendChild(li);
+                });
+            }
+            
+            setupPagination(itemsToShow, page);
+        }
+
+        function setupPagination(itemsToShow, currentPage) {
+            const pagination = document.getElementById('pagination');
+            pagination.innerHTML = '';
+            
+            const pageCount = Math.ceil(itemsToShow.length / itemsPerPage);
+            
+            if (pageCount <= 1) return;
+            
+            // Previous button
+            if (currentPage > 1) {
+                const prevBtn = document.createElement('button');
+                prevBtn.textContent = 'Prev';
+                prevBtn.addEventListener('click', () => {
+                    currentPage--;
+                    displayList(filteredItems, currentPage);
+                });
+                pagination.appendChild(prevBtn);
+            }
+            
+            // Page numbers
+            for (let i = 1; i <= pageCount; i++) {
+                if (i === 1 || i === pageCount || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    const btn = document.createElement('button');
+                    btn.textContent = i;
+                    if (i === currentPage) {
+                        btn.classList.add('active');
+                    }
+                    btn.addEventListener('click', () => {
+                        currentPage = i;
+                        displayList(filteredItems, currentPage);
+                    });
+                    pagination.appendChild(btn);
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    const ellipsis = document.createElement('span');
+                    ellipsis.textContent = '...';
+                    pagination.appendChild(ellipsis);
+                }
+            }
+            
+            // Next button
+            if (currentPage < pageCount) {
+                const nextBtn = document.createElement('button');
+                nextBtn.textContent = 'Next';
+                nextBtn.addEventListener('click', () => {
+                    currentPage++;
+                    displayList(filteredItems, currentPage);
+                });
+                pagination.appendChild(nextBtn);
+            }
+        }
+
+        document.getElementById('search').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            filteredItems = items.filter(item => 
+                item.name.toLowerCase().includes(searchTerm)
+            );
+            currentPage = 1;
+            displayList(filteredItems, currentPage);
+        });
+
+        // Initial display
+        displayList(filteredItems, currentPage);
+    </script>
