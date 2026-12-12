@@ -22,83 +22,147 @@ title: Home
 <!-- img slide end -->
 
 
-<div class="arbd24-unique-post-list">
+<ul id="list" class="arbd24-unique-post-list"></ul><div class="pagination" id="pagination"></div>
+<script>
+const items = [
 
-    <div class="arbd24-unique-post-item">
-        <div class="arbd24-unique-post-icon">
-            <img src="https://arbd24.github.io/icon/post.png" alt="post icon" />
-        </div>
-        <a class="arbd24-unique-post-link" href="/post/2.html">পবিত্র কাবা শরিফ তৈরির ইতিহাস ও ধর্মীয় ঐতিহ্য</a>
-    </div>
+	  
+    { name: "পবিত্র কাবা শরিফ তৈরির ইতিহাস ও ধর্মীয় ঐতিহ্য", link: "/post/2.html" },
+    { name: "জানাযার নামাজ পড়ার নিয়ম, যারা জানেন না তাদের জন্য।", link: "/post/7.html" },
+    { name: "মানসিক ভাবে ভালো থাকার উপায়।", link: "/post/5.html" },
+    { name: "রোজা কেন প্রতি বছর ভিন্ন তারিখে শুরু হয়?", link: "/post/6.html" },
+    { name: "আল্লাহ সম্পর্কে নাস্তিকদের যেই সব ভ্রান্ত ধারনা গুলা আছে, তা সব যুক্তি সহকারে জেনে নিন।", link: "/post/8.html" },
+    { name: "Most important Bangla And English font download", link: "/post/1.html" },
+    { name: "Icon Menu Collection", link: "/post/3.html" },
+    { name: "Chrome And Brave All Extensions", link: "/post/4.html" },
+    { name: "##", link: "@@@" },
+    { name: "##", link: "@@@" },
+    { name: "##", link: "@@@" },
+	{ name: "##", link: "@@@" },
+    { name: "##", link: "@@@" },
+    { name: "##", link: "@@@" },
+	{ name: "##", link: "@@@" },
+    { name: "##", link: "@@@" },
+    { name: "##", link: "@@@" },
+	{ name: "##", link: "@@@" },
+    { name: "##", link: "@@@" },
+    { name: "##", link: "@@@" }
+	
+	
+	
+	
+	
+  ];
 
-    <div class="arbd24-unique-post-item">
-        <div class="arbd24-unique-post-icon">
-            <img src="https://arbd24.github.io/icon/post.png" alt="post icon" />
-        </div>
-        <a class="arbd24-unique-post-link" href="/post/7.html">জানাযার নামাজ পড়ার নিয়ম, যারা জানেন না তাদের জন্য।</a>
-    </div>
+  const itemsPerPage = 15;  
+  let currentPage = 1;
+  let filteredItems = [...items];
 
-    <div class="arbd24-unique-post-item">
-        <div class="arbd24-unique-post-icon">
-            <img src="https://arbd24.github.io/icon/post.png" alt="post icon" />
-        </div>
-        <a class="arbd24-unique-post-link" href="/post/5.html"> মানসিক ভাবে ভালো থাকার উপায়। </a>
-    </div>
+  const listEl = document.getElementById('list');
+  const paginationEl = document.getElementById('pagination');
+  const searchEl = document.getElementById('search');
 
-    <div class="arbd24-unique-post-item">
-        <div class="arbd24-unique-post-icon">
-            <img src="https://arbd24.github.io/icon/post.png" alt="post icon" />
-        </div>
-        <a class="arbd24-unique-post-link" href="/post/6.html"> রোজা কেন প্রতি বছর ভিন্ন তারিখে শুরু হয়? </a>
-    </div>
 
-    <div class="arbd24-unique-post-item">
-        <div class="arbd24-unique-post-icon">
-            <img src="https://arbd24.github.io/icon/post.png" alt="post icon" />
-        </div>
-        <a class="arbd24-unique-post-link" href="/post/8.html"> আল্লাহ সম্পর্কে নাস্তিক দের যেই সব ভ্রান্ত ধারনা গুলা আছে, তা সব যুক্তি সহকারে জেনে নিন। </a>
-    </div>
+  function displayList(itemsToShow, page) {
+    listEl.innerHTML = '';
 
-    <div class="arbd24-unique-post-item">
-        <div class="arbd24-unique-post-icon">
-            <img src="https://arbd24.github.io/icon/post.png" alt="post icon" />
-        </div>
-        <a class="arbd24-unique-post-link" href="/post/1.html"> Most important Bangla And English font download </a>
-    </div>
+    const start = (page - 1) * itemsPerPage;
+    const end = start + itemsPerPage;
+    const paginatedItems = itemsToShow.slice(start, end);
 
-    <div class="arbd24-unique-post-item">
-        <div class="arbd24-unique-post-icon">
-            <img src="https://arbd24.github.io/icon/post.png" alt="post icon" />
-        </div>
-        <a class="arbd24-unique-post-link" href="/post/3.html"> Icon Menu Collection </a>
-    </div>
+    if (paginatedItems.length === 0) {
+      listEl.innerHTML = '<li class="no-results">No matching found</li>';
+    } else {
+      paginatedItems.forEach(item => {
+        const li = document.createElement('li');
+        li.className = 'arbd24-unique-post-item';
 
-<div class="arbd24-unique-post-item">
-        <div class="arbd24-unique-post-icon">
-            <img src="https://arbd24.github.io/icon/post.png" alt="post icon" />
-        </div>
-        <a class="arbd24-unique-post-link" href="/post/4.html"> Chrome And Brave All Extensions </a>
-</div>
+        const iconDiv = document.createElement('div');
+        iconDiv.className = 'arbd24-unique-post-icon';
+        const img = document.createElement('img');
+        img.src = 'https://arbd24.github.io/icon/post.png';
+        img.alt = 'post icon';
+        iconDiv.appendChild(img);
 
-<div class="arbd24-unique-post-item">
-        <div class="arbd24-unique-post-icon">
-            <img src="https://arbd24.github.io/icon/post.png" alt="post icon" />
-        </div>
-        <a class="arbd24-unique-post-link" href="@@@">##</a>
-</div>
+        const a = document.createElement('a');
+        a.className = 'arbd24-unique-post-link';
+        a.href = item.link;
+        a.textContent = item.name;
 
-<div class="arbd24-unique-post-item">
-        <div class="arbd24-unique-post-icon">
-            <img src="https://arbd24.github.io/icon/post.png" alt="post icon" />
-        </div>
-        <a class="arbd24-unique-post-link" href="@@@">##</a>
-</div>
+        li.appendChild(iconDiv);
+        li.appendChild(a);
+        listEl.appendChild(li);
+      });
+    }
 
-<div class="arbd24-unique-post-item">
-        <div class="arbd24-unique-post-icon">
-            <img src="https://arbd24.github.io/icon/post.png" alt="post icon" />
-        </div>
-        <a class="arbd24-unique-post-link" href="@@@">##</a>
-</div>	
+    setupPagination(itemsToShow, page);
+  }
 
-</div>
+  // BUTTON
+  function setupPagination(itemsToShow, page) {
+    paginationEl.innerHTML = '';
+
+    const pageCount = Math.ceil(itemsToShow.length / itemsPerPage);
+    if (pageCount <= 1) return;
+
+    // Prev
+    if (page > 1) {
+      const prevBtn = document.createElement('button');
+      prevBtn.textContent = '«';
+      prevBtn.addEventListener('click', () => {
+        currentPage--;
+        displayList(filteredItems, currentPage);
+      });
+      paginationEl.appendChild(prevBtn);
+    }
+
+    // ellipsis
+    for (let i = 1; i <= pageCount; i++) {
+      if (i === 1 || i === pageCount || (i >= page - 1 && i <= page + 1)) {
+        const btn = document.createElement('button');
+        btn.textContent = i;
+        if (i === page) btn.classList.add('active');
+        btn.addEventListener('click', () => {
+          currentPage = i;
+          displayList(filteredItems, currentPage);
+        });
+        paginationEl.appendChild(btn);
+      } else if (i === page - 2 || i === page + 2) {
+        const ellipsis = document.createElement('span');
+        ellipsis.textContent = '...';
+        paginationEl.appendChild(ellipsis);
+      }
+    }
+
+    // Next
+    if (page < pageCount) {
+      const nextBtn = document.createElement('button');
+      nextBtn.textContent = '»';
+      nextBtn.addEventListener('click', () => {
+        currentPage++;
+        displayList(filteredItems, currentPage);
+      });
+      paginationEl.appendChild(nextBtn);
+    }
+  }
+
+  searchEl.addEventListener('input', (e) => {
+    const searchTerm = e.target.value.toLowerCase().trim();
+    filteredItems = items.filter(item =>
+      item.name.toLowerCase().includes(searchTerm)
+    );
+    currentPage = 1;
+    displayList(filteredItems, currentPage);
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  const initialSearch = params.get('search') || '';
+  if (initialSearch) {
+    searchEl.value = initialSearch;
+    filteredItems = items.filter(item =>
+      item.name.toLowerCase().includes(initialSearch.toLowerCase())
+    );
+  }
+
+  displayList(filteredItems, currentPage);
+</script>
