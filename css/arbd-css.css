@@ -850,3 +850,25 @@ background:#bcc084;border: 1px solid #25a154;padding:16px;color: #000;margin-top
     .arbd24-unique-post-list .arbd24-unique-post-item a.arbd24-unique-post-link {
     }
 }
+
+
+ul.arbd24-unique-post-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+  }
+
+  .arbd24-unique-post-list .arbd24-unique-post-item {
+      padding: 0;
+      align-items: center;
+  }
+
+  .arbd24-unique-post-list .arbd24-unique-post-item,
+  .arbd24-unique-post-list .arbd24-unique-post-item a.arbd24-unique-post-link {
+      font-family: Calibri, kalpurush !important;
+  }
+
+  .arbd24-unique-post-list .arbd24-unique-post-link {
+      flex: 1 1 auto;
+      min-width: 0;
+  }
