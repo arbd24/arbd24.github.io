@@ -812,3 +812,41 @@ background:#bcc084;border: 1px solid #25a154;padding:16px;color: #000;margin-top
     }
 }
 
+.arbd24-unique-post-list .arbd24-unique-post-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+
+.arbd24-unique-post-list .arbd24-unique-post-icon {
+    flex-shrink: 0;
+    width: 50px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-left: 1px dotted black;
+    border-right: 1px dotted black;
+}
+
+.arbd24-unique-post-list .arbd24-unique-post-icon img {
+    width: 40px;
+    height: 35px;
+    display: block;
+}
+
+
+@media (max-width: 600px) {
+    .arbd24-unique-post-list .arbd24-unique-post-icon {
+        width: 50px;
+        height: 50px;
+    }
+    .arbd24-unique-post-list .arbd24-unique-post-icon img {
+        width: 40px;
+        height: 35px;
+    }
+    .arbd24-unique-post-list .arbd24-unique-post-item a.arbd24-unique-post-link {
+    }
+}
