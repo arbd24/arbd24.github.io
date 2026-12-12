@@ -42,10 +42,11 @@ body {
 
 
 hr {
-	margin-top:3px;
-	margin-bottom:3px;
-	border-bottom: 1px solid #e0e0e0;
-  }
+    margin: 3px 0;
+    border: none;
+    border-bottom: 1px solid #e0e0e0;
+    height: 0;
+}
 
 a {
     text-decoration: none; 
