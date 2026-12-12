@@ -435,7 +435,7 @@ link: "https://asikurbd.github.io/Files-Upload/view.html",
             // Previous button
             if (currentPage > 1) {
                 const prevBtn = document.createElement('button');
-                prevBtn.textContent = 'Prev';
+                prevBtn.textContent = '«';
                 prevBtn.addEventListener('click', () => {
                     currentPage--;
                     displayList(filteredItems, currentPage);
@@ -466,7 +466,7 @@ link: "https://asikurbd.github.io/Files-Upload/view.html",
             // Next button
             if (currentPage < pageCount) {
                 const nextBtn = document.createElement('button');
-                nextBtn.textContent = 'Next';
+                nextBtn.textContent = '»';
                 nextBtn.addEventListener('click', () => {
                     currentPage++;
                     displayList(filteredItems, currentPage);
