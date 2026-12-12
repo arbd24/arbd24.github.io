@@ -43,10 +43,11 @@ body{
 	color:#fff;}
 
 hr {
-	margin-top:2px;
-	margin-bottom:2px;
-	border:1px dotted #a5a6a8;  
-  }
+    margin: 5px 0;
+    border: none;
+    border-bottom: 1px solid #e0e0e0;
+    height: 0;
+}
 
 table {
 	border-collapse: collapse;
