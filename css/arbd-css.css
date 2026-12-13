@@ -17,7 +17,7 @@ body {
 
 @font-face {
     font-family: 'calibri';
-    src: url('{{ site.url }}/img/font/calibri.ttf') format('truetype');
+    src: url('https://arbd24.github.io/img/font/calibri.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -25,7 +25,7 @@ body {
 
 @font-face {
     font-family: 'kalpurush';
-    src: url('{{ site.url }}/img/font/kalpurush.ttf') format('truetype');
+    src: url('https://arbd24.github.io/img/font/kalpurush.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
