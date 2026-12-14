@@ -1,0 +1,162 @@
+---
+layout: default
+title: Home
+---
+
+<!-- My Page Start -->
+
+<ul id="list" class="arbd24-unique-post-list"></ul><div class="pagination" id="pagination"></div>
+<script>const items = [
+
+	
+	  { name: "##", link: "/mp/1.html" },
+    { name: "##", link: "/mp/2.html" },
+	  { name: "##", link: "/mp/3.html" },
+    { name: "##", link: "/mp/4.html" },
+    { name: "##", link: "/mp/5.html" },
+	  { name: "##", link: "/mp/6.html" },
+    { name: "##", link: "/mp/7.html" },
+    { name: "##", link: "/mp/8.html" },
+	  { name: "##", link: "/mp/9.html" },
+	  { name: "##", link: "/mp/10.html" },
+    { name: "##", link: "/mp/11.html" },
+    { name: "##", link: "/mp/12.html" },
+	  { name: "##", link: "/mp/13.html" },
+    { name: "##", link: "/mp/14.html" },
+    { name: "##", link: "/mp/15.html" },
+	  { name: "##", link: "/mp/16.html" },
+    { name: "##", link: "/mp/17.html" },
+    { name: "##", link: "/mp/18.html" },
+	  { name: "##", link: "/mp/19.html" },
+    { name: "##", link: "/mp/20.html" },
+    { name: "##", link: "/mp/21.html" },
+    { name: "##", link: "/mp/22.html" },
+    { name: "##", link: "/mp/23.html" },
+    { name: "##", link: "/mp/24.html" },
+    { name: "##", link: "/mp/25.html" },
+    { name: "##", link: "/mp/26.html" },
+    { name: "##", link: "/mp/27.html" },
+    { name: "##", link: "/mp/28.html" },
+    { name: "##", link: "/mp/29.html" },
+    { name: "##", link: "/mp/30.html" }
+	
+	
+	
+	
+	
+  ];
+
+  const itemsPerPage = 10;  
+  let currentPage = 1;
+  let filteredItems = [...items];
+
+  const listEl = document.getElementById('list');
+  const paginationEl = document.getElementById('pagination');
+  const searchEl = document.getElementById('search');
+
+
+  function displayList(itemsToShow, page) {
+    listEl.innerHTML = '';
+
+    const start = (page - 1) * itemsPerPage;
+    const end = start + itemsPerPage;
+    const paginatedItems = itemsToShow.slice(start, end);
+
+    if (paginatedItems.length === 0) {
+      listEl.innerHTML = '<li class="no-results">No matching found</li>';
+    } else {
+      paginatedItems.forEach(item => {
+        const li = document.createElement('li');
+        li.className = 'arbd24-unique-post-item';
+
+        const iconDiv = document.createElement('div');
+        iconDiv.className = 'arbd24-unique-post-icon';
+        const img = document.createElement('img');
+        img.src = 'https://arbd24.github.io/icon/btagr.png';
+        img.alt = 'post icon';
+        iconDiv.appendChild(img);
+
+        const a = document.createElement('a');
+        a.className = 'arbd24-unique-post-link';
+        a.href = item.link;
+        a.textContent = item.name;
+
+        li.appendChild(iconDiv);
+        li.appendChild(a);
+        listEl.appendChild(li);
+      });
+    }
+
+    setupPagination(itemsToShow, page);
+  }
+
+  // BUTTON
+  function setupPagination(itemsToShow, page) {
+    paginationEl.innerHTML = '';
+
+    const pageCount = Math.ceil(itemsToShow.length / itemsPerPage);
+    if (pageCount <= 1) return;
+
+    // Prev
+    if (page > 1) {
+      const prevBtn = document.createElement('button');
+      prevBtn.textContent = '«';
+      prevBtn.addEventListener('click', () => {
+        currentPage--;
+        displayList(filteredItems, currentPage);
+      });
+      paginationEl.appendChild(prevBtn);
+    }
+
+    // ellipsis
+    for (let i = 1; i <= pageCount; i++) {
+      if (i === 1 || i === pageCount || (i >= page - 1 && i <= page + 1)) {
+        const btn = document.createElement('button');
+        btn.textContent = i;
+        if (i === page) btn.classList.add('active');
+        btn.addEventListener('click', () => {
+          currentPage = i;
+          displayList(filteredItems, currentPage);
+        });
+        paginationEl.appendChild(btn);
+      } else if (i === page - 2 || i === page + 2) {
+        const ellipsis = document.createElement('span');
+        ellipsis.textContent = '...';
+        paginationEl.appendChild(ellipsis);
+      }
+    }
+
+    // Next
+    if (page < pageCount) {
+      const nextBtn = document.createElement('button');
+      nextBtn.textContent = '»';
+      nextBtn.addEventListener('click', () => {
+        currentPage++;
+        displayList(filteredItems, currentPage);
+      });
+      paginationEl.appendChild(nextBtn);
+    }
+  }
+
+  searchEl.addEventListener('input', (e) => {
+    const searchTerm = e.target.value.toLowerCase().trim();
+    filteredItems = items.filter(item =>
+      item.name.toLowerCase().includes(searchTerm)
+    );
+    currentPage = 1;
+    displayList(filteredItems, currentPage);
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  const initialSearch = params.get('search') || '';
+  if (initialSearch) {
+    searchEl.value = initialSearch;
+    filteredItems = items.filter(item =>
+      item.name.toLowerCase().includes(initialSearch.toLowerCase())
+    );
+  }
+
+  displayList(filteredItems, currentPage);
+</script>
+
+<!-- All Post End -->
