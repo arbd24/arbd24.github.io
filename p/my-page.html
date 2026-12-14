@@ -9,25 +9,25 @@ title: Home
 <script>const items = [
 
 	
-	  { name: "##", link: "/mp/1.html" },
+	{ name: "##", link: "/mp/1.html" },
     { name: "##", link: "/mp/2.html" },
-	  { name: "##", link: "/mp/3.html" },
+	{ name: "##", link: "/mp/3.html" },
     { name: "##", link: "/mp/4.html" },
     { name: "##", link: "/mp/5.html" },
-	  { name: "##", link: "/mp/6.html" },
+	{ name: "##", link: "/mp/6.html" },
     { name: "##", link: "/mp/7.html" },
     { name: "##", link: "/mp/8.html" },
-	  { name: "##", link: "/mp/9.html" },
-	  { name: "##", link: "/mp/10.html" },
+	{ name: "##", link: "/mp/9.html" },
+	{ name: "##", link: "/mp/10.html" },
     { name: "##", link: "/mp/11.html" },
     { name: "##", link: "/mp/12.html" },
-	  { name: "##", link: "/mp/13.html" },
+	{ name: "##", link: "/mp/13.html" },
     { name: "##", link: "/mp/14.html" },
     { name: "##", link: "/mp/15.html" },
-	  { name: "##", link: "/mp/16.html" },
+	{ name: "##", link: "/mp/16.html" },
     { name: "##", link: "/mp/17.html" },
     { name: "##", link: "/mp/18.html" },
-	  { name: "##", link: "/mp/19.html" },
+	{ name: "##", link: "/mp/19.html" },
     { name: "##", link: "/mp/20.html" },
     { name: "##", link: "/mp/21.html" },
     { name: "##", link: "/mp/22.html" },
@@ -69,19 +69,11 @@ title: Home
         const li = document.createElement('li');
         li.className = 'arbd24-unique-post-item';
 
-        const iconDiv = document.createElement('div');
-        iconDiv.className = 'arbd24-unique-post-icon';
-        const img = document.createElement('img');
-        img.src = 'https://arbd24.github.io/icon/btagr.png';
-        img.alt = 'post icon';
-        iconDiv.appendChild(img);
-
         const a = document.createElement('a');
         a.className = 'arbd24-unique-post-link';
         a.href = item.link;
         a.textContent = item.name;
 
-        li.appendChild(iconDiv);
         li.appendChild(a);
         listEl.appendChild(li);
       });
