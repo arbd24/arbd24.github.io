@@ -1,0 +1,97 @@
+---
+layout: default
+title: Chrome Ram Usage Off Setting
+---
+
+<!-- Content Here _________________ -->
+
+<center><h3> Chrome Ram Usage Off Setting </h3></center><br>
+
+<style>
+.blog-category-view, .calle {display: none !important; } 
+  code {
+    background: #eef2f7;
+    color: #c7254e;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-family: 'Consolas', monospace;
+    font-size: 0.92em;
+  }
+  .note {
+    background: #e8f0fe;
+    border-left: 5px solid #1a73e8;
+    padding: 15px 18px;
+    border-radius: 8px;
+    margin-top: 30px;
+  }
+  .note strong { color: #174ea6; }
+  .tip {
+    background: #fff8e1;
+    border-left: 5px solid #f9a825;
+    padding: 15px 18px;
+    border-radius: 8px;
+    margin-top: 20px;
+  }
+  .step-num {
+    display: inline-block;
+    background: #1a73e8;
+    color: #fff;
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    text-align: center;
+    border-radius: 50%;
+    font-size: 0.85em;
+    margin-right: 6px;
+  }
+</style>
+
+<div class="container">
+  <h1>Chrome-এ RAM কম ব্যবহার করার সেটিংস</h1>
+  <p class="intro">Chrome স্বভাবতই RAM বেশি ব্যবহার করে, তবে কিছু সেটিং পরিবর্তন করে ব্যবহার কমানো যায়:</p>
+
+  <h2><span class="step-num">১</span> Memory Saver চালু করুন</h2>
+  <p><code>chrome://settings/performance</code> এ যান → <strong>Memory Saver</strong> চালু করুন। এটি নিষ্ক্রিয় ট্যাবের RAM ফ্রি করে দেয়।</p>
+
+  <h2><span class="step-num">২</span> Hardware Acceleration (টেস্ট করে দেখুন)</h2>
+  <p><code>chrome://settings/system</code> → <strong>Use graphics acceleration when available</strong> — কিছু PC-তে এটি বন্ধ করলে RAM/GPU লোড কমে, আবার কিছুতে বাড়ে। দুটোই টেস্ট করুন।</p>
+
+  <h2><span class="step-num">৩</span> Background Apps বন্ধ করুন</h2>
+  <p>একই System পেজে <strong>Continue running background apps when Google Chrome is closed</strong> অপশনটি অফ করুন।</p>
+
+<center><img src="https://arbd24.github.io/img/img/Ram_Usage22.jpg"></center>
+
+  <h2><span class="step-num">৪</span> Preload Pages বন্ধ করুন</h2>
+  <p>একই Performance পেজে <strong>Preload pages</strong> অপশনটি অফ করুন (এটি ব্যাকগ্রাউন্ডে পেজ লোড করে RAM খায়)।</p>
+
+  <h2><span class="step-num">৫</span> অপ্রয়োজনীয় এক্সটেনশন সরান</h2>
+  <p><code>chrome://extensions</code> এ গিয়ে যেগুলো ব্যবহার করেন না সেগুলো <strong>Remove</strong> করুন। প্রতিটি এক্সটেনশন আলাদা প্রসেস হিসেবে চলে।</p>
+
+
+  <h2><span class="step-num">৬</span> Startup-এ Chrome বন্ধ রাখুন</h2>
+  <p>Windows Settings → Apps → Startup থেকে Chrome ডিসেবল করুন।</p>
+
+  <h2><span class="step-num">৭</span> ট্যাব কম রাখুন</h2>
+  <p>প্রতিটি ট্যাব আলাদা প্রসেস। প্রয়োজন শেষে ট্যাব বন্ধ করুন বা Tab Groups ব্যবহার করুন।</p>
+
+  <h2><span class="step-num">৮</span> Chrome Flags (অ্যাডভান্সড)</h2>
+  <p><code>chrome://flags</code> এ গিয়ে:</p>
+  <ul>
+    <li><code>#automatic-tab-discarding</code> → Enabled (অনেক পুরনো ভার্সনে)</li>
+    <li><code>#calculate-native-win-occlusion</code> → Enabled (Windows-এ লুকানো উইন্ডোর রিসোর্স কমায়)</li>
+  </ul>
+
+  <h2><span class="step-num">৯</span> On-Startup সেটিং</h2>
+  <p><code>chrome://settings/onStartup</code> → <strong>Open the New Tab page</strong> সিলেক্ট করুন (অনেক ট্যাব একসাথে লোড হবে না)।</p>
+
+  <h2><span class="step-num">১০</span> বড় পারফরম্যান্স টিপ</h2>
+  <p><code>chrome://settings/performance</code> এ <strong>Memory Saver</strong> এর সাথে যে সাইটগুলো সবসময় সক্রিয় রাখতে চান সেগুলো "Always keep these sites active" তে যোগ করুন।</p>
+
+  <div class="tip">
+    <strong>সংক্ষেপে সবচেয়ে কার্যকর ৩টি:</strong> Memory Saver অন + Preload Pages অফ + অপ্রয়োজনীয় এক্সটেনশন রিমুভ।
+  </div>
+
+  <div class="note">
+    কোনো নির্দিষ্ট সমস্যা (যেমন পুরনো PC, কম RAM) থাকলে সেভাবে টিউন করে নিতে হবে।
+  </div>
+</div>
