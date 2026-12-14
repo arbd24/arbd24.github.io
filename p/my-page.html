@@ -5,6 +5,7 @@ title: My Page
 
 <!-- My Page Start -->
 
+<hr>
 <div id="list" class="arbd24-unique-post-list"></div><div class="pagination" id="pagination"></div>
 <script>const items = [
 
@@ -68,6 +69,8 @@ title: My Page
       paginatedItems.forEach(item => {
         const row = document.createElement('div');
         row.className = 'arbd24-unique-post-item';
+        row.style.border = 'none';
+        row.style.borderBottom = 'none';
 
         const symbol = document.createElement('span');
         symbol.className = 'arbd24-unique-post-symbol';
@@ -84,7 +87,7 @@ title: My Page
 
         const hr = document.createElement('hr');
         hr.className = 'arbd24-unique-post-divider';
-        hr.style.cssText = 'margin: 4px 0; border: none; border-bottom: 1px solid #e0e0e0; height: 0;';
+        hr.style.cssText = 'margin-top:4px;margin-bottom:4px;border:0;border-top:1px solid #e0e0e0;height:0;padding:0;';
         listEl.appendChild(hr);
       });
     }
@@ -160,6 +163,7 @@ title: My Page
 
   displayList(filteredItems, currentPage);
 </script>
-<br>
+
 <center><a href="/p/ai-read-me.txt"> টাইটেল আলাদাভাবে বের করার জন্য Ai এর সাথে চ্যাট </a></center>
+
 <!-- All Post End -->
