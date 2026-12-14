@@ -30,11 +30,13 @@ https://arbd24.github.io/mp/29.html
 https://arbd24.github.io/mp/30.html
 
 এই লিংকের ভিতরের পোস্টের টাইটেলগুলো title এর যাইগাতে লিখে দাও 
-	{ name: "title", link: "/mp/1.html" },
-    { name: "title", link: "/mp/2.html" },
- 	{ name: "title", link: "/mp/3.html" },
-    { name: "title", link: "/mp/4.html" },
-    { name: "title", link: "/mp/5.html" },
- 	{ name: "title", link: "/mp/6.html" },
-    { name: "title", link: "/mp/7.html" }
+
+{ name: "title", link: "/mp/1.html" },
+{ name: "title", link: "/mp/2.html" },
+{ name: "title", link: "/mp/3.html" },
+{ name: "title", link: "/mp/4.html" },
+{ name: "title", link: "/mp/5.html" },
+{ name: "title", link: "/mp/6.html" },
+{ name: "title", link: "/mp/7.html" }
+
 এবং link সেম থাকবে তবে উপরে যেই  লিংকে টাইটেল আছে, সেটা সেই অনুযায়ী রাখো
