@@ -1,33 +1,33 @@
 ---
 layout: default
-title: My Page
+title: Home
 ---
 
 <!-- My Page Start -->
 
-<ul id="list" class="arbd24-unique-post-list"></ul><div class="pagination" id="pagination"></div>
+<div id="list" class="arbd24-unique-post-list"></div><div class="pagination" id="pagination"></div>
 <script>const items = [
 
 	
-	{ name: "##", link: "/mp/1.html" },
+	  { name: "##", link: "/mp/1.html" },
     { name: "##", link: "/mp/2.html" },
-	{ name: "##", link: "/mp/3.html" },
+	  { name: "##", link: "/mp/3.html" },
     { name: "##", link: "/mp/4.html" },
     { name: "##", link: "/mp/5.html" },
-	{ name: "##", link: "/mp/6.html" },
+	  { name: "##", link: "/mp/6.html" },
     { name: "##", link: "/mp/7.html" },
     { name: "##", link: "/mp/8.html" },
-	{ name: "##", link: "/mp/9.html" },
-	{ name: "##", link: "/mp/10.html" },
+	  { name: "##", link: "/mp/9.html" },
+	  { name: "##", link: "/mp/10.html" },
     { name: "##", link: "/mp/11.html" },
     { name: "##", link: "/mp/12.html" },
-	{ name: "##", link: "/mp/13.html" },
+	  { name: "##", link: "/mp/13.html" },
     { name: "##", link: "/mp/14.html" },
     { name: "##", link: "/mp/15.html" },
-	{ name: "##", link: "/mp/16.html" },
+	  { name: "##", link: "/mp/16.html" },
     { name: "##", link: "/mp/17.html" },
     { name: "##", link: "/mp/18.html" },
-	{ name: "##", link: "/mp/19.html" },
+	  { name: "##", link: "/mp/19.html" },
     { name: "##", link: "/mp/20.html" },
     { name: "##", link: "/mp/21.html" },
     { name: "##", link: "/mp/22.html" },
@@ -63,19 +63,28 @@ title: My Page
     const paginatedItems = itemsToShow.slice(start, end);
 
     if (paginatedItems.length === 0) {
-      listEl.innerHTML = '<li class="no-results">No matching found</li>';
+      listEl.innerHTML = '<div class="no-results">No matching found</div>';
     } else {
       paginatedItems.forEach(item => {
-        const li = document.createElement('li');
-        li.className = 'arbd24-unique-post-item';
+        const row = document.createElement('div');
+        row.className = 'arbd24-unique-post-item';
+
+        const symbol = document.createElement('span');
+        symbol.className = 'arbd24-unique-post-symbol';
+        symbol.textContent = '▸ ';
 
         const a = document.createElement('a');
         a.className = 'arbd24-unique-post-link';
         a.href = item.link;
         a.textContent = item.name;
 
-        li.appendChild(a);
-        listEl.appendChild(li);
+        row.appendChild(symbol);
+        row.appendChild(a);
+        listEl.appendChild(row);
+
+        const hr = document.createElement('hr');
+        hr.className = 'arbd24-unique-post-divider';
+        listEl.appendChild(hr);
       });
     }
 
