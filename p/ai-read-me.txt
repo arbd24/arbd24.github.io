@@ -1,0 +1,40 @@
+https://arbd24.github.io/mp/1.html
+https://arbd24.github.io/mp/2.html
+https://arbd24.github.io/mp/3.html
+https://arbd24.github.io/mp/4.html
+https://arbd24.github.io/mp/5.html
+https://arbd24.github.io/mp/6.html
+https://arbd24.github.io/mp/7.html
+https://arbd24.github.io/mp/8.html
+https://arbd24.github.io/mp/9.html
+https://arbd24.github.io/mp/10.html
+https://arbd24.github.io/mp/11.html
+https://arbd24.github.io/mp/12.html
+https://arbd24.github.io/mp/13.html
+https://arbd24.github.io/mp/14.html
+https://arbd24.github.io/mp/15.html
+https://arbd24.github.io/mp/16.html
+https://arbd24.github.io/mp/17.html
+https://arbd24.github.io/mp/18.html
+https://arbd24.github.io/mp/19.html
+https://arbd24.github.io/mp/20.html
+https://arbd24.github.io/mp/21.html
+https://arbd24.github.io/mp/22.html
+https://arbd24.github.io/mp/23.html
+https://arbd24.github.io/mp/24.html
+https://arbd24.github.io/mp/25.html
+https://arbd24.github.io/mp/26.html
+https://arbd24.github.io/mp/27.html
+https://arbd24.github.io/mp/28.html
+https://arbd24.github.io/mp/29.html
+https://arbd24.github.io/mp/30.html
+
+এই লিংকের ভিতরের পোস্টের টাইটেলগুলো title এর যাইগাতে লিখে দাও 
+	{ name: "title", link: "/mp/1.html" },
+    { name: "title", link: "/mp/2.html" },
+ 	{ name: "title", link: "/mp/3.html" },
+    { name: "title", link: "/mp/4.html" },
+    { name: "title", link: "/mp/5.html" },
+ 	{ name: "title", link: "/mp/6.html" },
+    { name: "title", link: "/mp/7.html" }
+এবং link সেম থাকবে তবে উপরে যেই  লিংকে টাইটেল আছে, সেটা সেই অনুযায়ী রাখো
